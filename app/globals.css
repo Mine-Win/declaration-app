@@ -24,3 +24,68 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+/* ── 印刷スタイル ── */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+
+  @page {
+    size: A4 portrait;
+    margin: 18mm 20mm;
+  }
+
+  body {
+    background: white;
+    color: black;
+    font-size: 9.5pt;
+    line-height: 1.5;
+  }
+
+  /* 各ページのコンテナ */
+  .doc-page {
+    padding: 0;
+    width: 100%;
+    /* A4印刷時は高さを1ページ分に固定してはみ出しを防ぐ */
+    height: 257mm; /* 297mm - 上下余白 18mm×2 */
+    overflow: hidden;
+  }
+
+  /* 附属書は必ず改ページ */
+  .page-break-before {
+    page-break-before: always;
+    break-before: page;
+  }
+
+  /* セクション途中での改ページを抑制 */
+  .keep-together {
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+}
+
+@media not print {
+  .print-only {
+    display: none !important;
+  }
+}
+
+/* ── 画面プレビュー：A4 用紙風（縦・固定サイズ） ── */
+.a4-sheet {
+  /* A4 = 210mm × 297mm @ 96dpi ≈ 794px × 1123px */
+  width: 794px;
+  height: 1123px;          /* 固定高さ：1ページ分 */
+  overflow: hidden;        /* はみ出し非表示（印刷と同じ挙動） */
+  padding: 68px 76px;     /* ≈ 18mm 20mm */
+  background: white;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  font-size: 9.5pt;
+  line-height: 1.5;
+  color: #111;
+  box-sizing: border-box;
+  position: relative;
+}
